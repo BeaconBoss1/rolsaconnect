@@ -53,7 +53,7 @@ export default function Calculator() {
   const calculateMutation = useMutation({
     mutationFn: async (data: { monthlyElectricity: number; numberOfResidents: number }) => {
       const response = await apiRequest("POST", "/api/calculator/calculate", data);
-      return response;
+      return await response.json();
     },
     onSuccess: (data: CalculationResult) => {
       setResult(data);
